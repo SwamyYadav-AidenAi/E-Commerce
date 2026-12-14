@@ -3,46 +3,815 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The E-Commerce project site.">
-    <title>E-Commerce</title>
+    <meta name="description" content="Thoughtful things for slower, brighter living. Shop considered objects for home and everyday.">
+    <meta name="theme-color" content="#f7f5f0">
+    <title>Goodkind — Objects for everyday</title>
     <style>
       :root {
         color-scheme: light;
-        font-family: system-ui, sans-serif;
-        color: #172033;
-        background: #f5f7fb;
+        --ink: #252b25;
+        --muted: #73766d;
+        --paper: #f7f5f0;
+        --white: #fffefa;
+        --line: #e7e4dc;
+        --green: #344b3b;
+        --green-dark: #293d30;
+        --coral: #d9775c;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", Arial, sans-serif;
       }
 
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
       body {
-        display: grid;
-        min-height: 100vh;
         margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button, a { font: inherit; }
+      button { color: inherit; }
+      a { color: inherit; text-decoration: none; }
+      button:focus-visible, a:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
+
+      .announcement {
+        display: flex;
+        min-height: 34px;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 16px;
+        background: var(--green);
+        color: #fffefa;
+        font-size: 10px;
+        letter-spacing: .13em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        background: rgba(247, 245, 240, .96);
+        backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        display: grid;
+        width: min(1240px, calc(100% - 64px));
+        min-height: 78px;
+        margin: auto;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        width: fit-content;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: .18em;
+      }
+
+      .brand span { color: var(--coral); }
+
+      .nav-links {
+        display: flex;
+        gap: 34px;
+        align-items: center;
+        color: #555950;
+        font-size: 12px;
+      }
+
+      .nav-links a, .text-link { transition: color .2s ease; }
+      .nav-links a:hover, .text-link:hover { color: var(--coral); }
+
+      .header-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cart-trigger, .menu-trigger {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        cursor: pointer;
+        font-size: 11px;
+        transition: background .2s ease, border-color .2s ease;
+      }
+
+      .cart-trigger:hover, .menu-trigger:hover { border-color: var(--green); background: var(--white); }
+
+      .cart-count {
+        display: grid;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        font-size: 10px;
+      }
+
+      .menu-trigger { display: none; width: 40px; padding: 0; }
+
+      .hero {
+        display: grid;
+        width: min(1240px, calc(100% - 64px));
+        min-height: 530px;
+        margin: 0 auto;
+        grid-template-columns: 1fr 1.03fr;
+        align-items: center;
+        gap: 42px;
+        padding: 55px 0 62px;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--coral);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3, p { margin-top: 0; }
+
+      .hero h1 {
+        max-width: 550px;
+        margin-bottom: 20px;
+        font-family: var(--serif);
+        font-size: clamp(48px, 6vw, 78px);
+        font-weight: 500;
+        letter-spacing: -.055em;
+        line-height: 1.02;
+      }
+
+      .hero h1 em { color: var(--green); font-weight: 500; }
+
+      .hero-copy {
+        max-width: 420px;
+        margin-bottom: 28px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 22px;
+        border: 1px solid var(--green);
+        border-radius: 2px;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .03em;
+        transition: background .2s ease, transform .2s ease;
+      }
+
+      .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+      .button svg { width: 15px; height: 15px; }
+
+      .hero-note {
+        display: flex;
+        margin-top: 35px;
+        align-items: center;
+        gap: 11px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .hero-note::before { width: 25px; height: 1px; background: var(--coral); content: ""; }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 405px;
+        overflow: hidden;
+        place-items: center;
+        background: #e8e5db;
+      }
+
+      .hero-art::before, .hero-art::after {
+        position: absolute;
+        border: 1px solid rgba(255,255,255,.55);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-art::before { width: 340px; height: 340px; }
+      .hero-art::after { width: 260px; height: 260px; }
+      .hero-art svg { position: relative; z-index: 1; width: 74%; max-width: 430px; height: auto; }
+
+      .art-caption {
+        position: absolute;
+        right: 18px;
+        bottom: 17px;
+        z-index: 2;
+        color: #62645a;
+        font-size: 9px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      .section {
+        padding: 70px max(32px, calc((100% - 1240px) / 2)) 82px;
+        background: var(--white);
+      }
+
+      .section-heading {
+        display: flex;
+        margin-bottom: 31px;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .section-heading .eyebrow { margin-bottom: 10px; }
+
+      .section-heading h2 {
+        margin-bottom: 0;
+        font-family: var(--serif);
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 500;
+        letter-spacing: -.035em;
+      }
+
+      .text-link {
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--coral);
+        font-size: 11px;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .product-card { min-width: 0; }
+
+      .product-art {
+        position: relative;
+        display: grid;
+        aspect-ratio: 1 / 1.08;
+        overflow: hidden;
         place-items: center;
       }
 
-      main {
-        max-width: 36rem;
-        padding: 3rem 1.5rem;
+      .product-art svg { width: 72%; max-width: 245px; height: auto; transition: transform .45s ease; }
+      .product-card:hover .product-art svg { transform: scale(1.055); }
+
+      .product-art.sand { background: #eee9df; }
+      .product-art.sage { background: #e3e8df; }
+      .product-art.rose { background: #efe2dc; }
+      .product-art.blue { background: #e2e8e8; }
+      .product-art.ochre { background: #eee6d4; }
+      .product-art.lilac { background: #eae5ed; }
+
+      .product-tag {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        padding: 7px 9px;
+        background: rgba(255,254,250,.83);
+        font-size: 8px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .product-info {
+        display: flex;
+        padding-top: 14px;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .product-name { margin-bottom: 5px; font-size: 12px; font-weight: 600; }
+      .product-detail { margin-bottom: 0; color: var(--muted); font-size: 10px; }
+      .product-price { flex: 0 0 auto; font-size: 11px; }
+
+      .add-button {
+        display: flex;
+        width: 100%;
+        min-height: 38px;
+        margin-top: 13px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        background: transparent;
+        cursor: pointer;
+        font-size: 10px;
+        transition: border-color .2s ease, background .2s ease, color .2s ease;
+      }
+
+      .add-button:hover { border-color: var(--green); background: var(--green); color: white; }
+      .add-button span:last-child { font-size: 15px; }
+
+      .values {
+        display: grid;
+        width: min(1240px, calc(100% - 64px));
+        margin: 0 auto;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .value {
+        padding: 36px 22px;
         text-align: center;
       }
 
-      h1 {
-        margin-bottom: 0.75rem;
-        font-size: clamp(2.5rem, 8vw, 4rem);
+      .value + .value { border-left: 1px solid var(--line); }
+      .value h3 { margin-bottom: 8px; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+      .value p { margin-bottom: 0; color: var(--muted); font-size: 10px; }
+
+      footer {
+        display: flex;
+        width: min(1240px, calc(100% - 64px));
+        min-height: 94px;
+        margin: 0 auto;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        color: var(--muted);
+        font-size: 10px;
       }
 
-      p {
-        margin: 0;
-        color: #536179;
-        font-size: 1.125rem;
-        line-height: 1.6;
+      .footer-brand { color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+
+      .cart-backdrop {
+        position: fixed;
+        z-index: 9;
+        inset: 0;
+        background: rgba(25, 30, 25, .38);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .25s ease, visibility .25s ease;
+      }
+
+      .cart-backdrop.open { opacity: 1; visibility: visible; }
+
+      .cart-panel {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        display: flex;
+        width: min(420px, 100%);
+        height: 100%;
+        flex-direction: column;
+        padding: 25px;
+        background: var(--white);
+        box-shadow: -10px 0 35px rgba(0,0,0,.08);
+        transform: translateX(102%);
+        transition: transform .3s ease;
+      }
+
+      .cart-panel.open { transform: translateX(0); }
+
+      .cart-header {
+        display: flex;
+        padding-bottom: 20px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cart-header h2 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 500; }
+
+      .icon-button {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .cart-items { flex: 1; overflow: auto; }
+
+      .empty-cart {
+        padding: 50px 10px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      .cart-item {
+        display: grid;
+        padding: 17px 0;
+        grid-template-columns: 72px 1fr auto;
+        align-items: center;
+        gap: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cart-thumb { display: grid; width: 72px; height: 78px; place-items: center; }
+      .cart-thumb svg { width: 80%; height: auto; }
+      .cart-item-name { margin-bottom: 5px; font-size: 11px; font-weight: 600; }
+      .cart-item-price { margin-bottom: 8px; color: var(--muted); font-size: 10px; }
+      .quantity { display: flex; align-items: center; gap: 10px; font-size: 10px; }
+      .quantity button, .remove-item { padding: 2px 5px; border: 0; background: transparent; cursor: pointer; }
+      .quantity button:hover, .remove-item:hover { color: var(--coral); }
+      .remove-item { color: var(--muted); font-size: 9px; }
+
+      .cart-footer { padding-top: 17px; border-top: 1px solid var(--line); }
+      .cart-subtotal { display: flex; margin-bottom: 8px; justify-content: space-between; font-size: 12px; }
+      .cart-note { margin-bottom: 17px; color: var(--muted); font-size: 10px; }
+      .checkout-button { width: 100%; }
+      .cart-message { min-height: 15px; margin: 10px 0 0; color: var(--green); font-size: 10px; text-align: center; }
+
+      @media (max-width: 760px) {
+        .header-inner, .hero, .values, footer { width: min(100% - 40px, 600px); }
+        .header-inner { min-height: 68px; grid-template-columns: 1fr auto; }
+        .brand { font-size: 16px; }
+        .menu-trigger { display: inline-flex; }
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          left: 0;
+          display: none;
+          padding: 18px 22px 22px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          border-bottom: 1px solid var(--line);
+          background: var(--paper);
+        }
+        .nav-links.open { display: flex; }
+        .nav-links a { padding: 12px 0; }
+        .header-actions { grid-column: 2; grid-row: 1; }
+        .hero { min-height: auto; padding: 56px 0 48px; grid-template-columns: 1fr; gap: 31px; }
+        .hero h1 { max-width: 490px; font-size: clamp(48px, 12vw, 70px); }
+        .hero-art { min-height: 330px; }
+        .hero-art::before { width: 280px; height: 280px; }
+        .hero-art::after { width: 215px; height: 215px; }
+        .section { padding: 56px 20px 62px; }
+        .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+        .values { grid-template-columns: 1fr; }
+        .value { padding: 24px 12px; }
+        .value + .value { border-top: 1px solid var(--line); border-left: 0; }
+        footer { min-height: 82px; }
+      }
+
+      @media (max-width: 400px) {
+        .header-inner { width: calc(100% - 28px); }
+        .brand { font-size: 14px; letter-spacing: .13em; }
+        .cart-trigger { min-height: 36px; gap: 6px; padding: 0 9px; font-size: 10px; }
+        .menu-trigger { width: 36px; min-height: 36px; }
+        .hero, .values, footer { width: calc(100% - 32px); }
+        .section-heading { align-items: flex-start; flex-direction: column; }
+        .product-name { font-size: 11px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       }
     </style>
   </head>
   <body>
+    <div class="announcement">A little something for your everyday &nbsp;·&nbsp; Free shipping on orders over $75</div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="Goodkind home">GOODKIND<span>.</span></a>
+        <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+          <a href="#shop">Shop all</a>
+          <a href="#shop">Home & living</a>
+          <a href="#our-way">Our way</a>
+        </nav>
+        <div class="header-actions">
+          <button class="cart-trigger" id="cart-open" type="button" aria-label="Open shopping bag, 0 items">
+            Bag <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+          </button>
+          <button class="menu-trigger" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
     <main>
-      <h1>E-Commerce</h1>
-      <p>Welcome to the E-Commerce project site.</p>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Good things, made thoughtfully</p>
+          <h1 id="hero-title">A softer kind<br>of <em>everyday.</em></h1>
+          <p class="hero-copy">Considered objects for the corners you curl up in, the rituals you return to, and all the little moments in between.</p>
+          <a class="button" href="#shop">Find your new favorite
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg>
+          </a>
+          <p class="hero-note">Small-batch finds. Made to be lived with.</p>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of the Sol ceramic table lamp">
+          <svg viewBox="0 0 440 380" fill="none" aria-hidden="true">
+            <ellipse cx="224" cy="324" rx="125" ry="15" fill="#75806E" opacity=".17"/>
+            <path d="M182 201h84l24 111c2 10-6 19-16 19h-96c-10 0-18-9-16-19l20-111Z" fill="#A8795F"/>
+            <ellipse cx="224" cy="201" rx="42" ry="12" fill="#C29579"/>
+            <path d="M224 200v-87" stroke="#64745E" stroke-width="9" stroke-linecap="round"/>
+            <path d="M130 112c0-41 42-69 94-69s94 28 94 69l-10 67H140l-10-67Z" fill="#F5EBDD"/>
+            <ellipse cx="224" cy="179" rx="84" ry="16" fill="#E8DCCB"/>
+            <path d="M151 114h146" stroke="#E2D3C0" stroke-width="2"/>
+            <path d="M169 119c10 27 31 43 55 43s45-16 55-43" stroke="#E7DAC9" stroke-width="2"/>
+            <circle cx="224" cy="205" r="5" fill="#E7C77E"/>
+          </svg>
+          <span class="art-caption">The Sol table lamp · $128</span>
+        </div>
+      </section>
+
+      <section class="section" id="shop" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A few things we love</p>
+            <h2 id="shop-title">Everyday, elevated.</h2>
+          </div>
+          <a class="text-link" href="#shop">Explore the collection&nbsp; →</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-id="sol-lamp" data-name="Sol ceramic lamp" data-price="128">
+            <div class="product-art sand">
+              <span class="product-tag">Bestseller</span>
+              <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <ellipse cx="120" cy="209" rx="67" ry="8" fill="#9A876F" opacity=".18"/>
+                <path d="M92 124h56l17 72c2 7-4 13-11 13H87c-7 0-13-6-11-13l16-72Z" fill="#AB785E"/>
+                <path d="M120 125V77" stroke="#697660" stroke-width="6" stroke-linecap="round"/>
+                <path d="M68 76c0-29 23-49 52-49s52 20 52 49l-6 41H74l-6-41Z" fill="#F7F1E6"/>
+                <ellipse cx="120" cy="117" rx="46" ry="9" fill="#E9DECF"/>
+                <path d="M82 78h76" stroke="#E1D4C2"/>
+              </svg>
+            </div>
+            <div class="product-info"><div><h3 class="product-name">Sol ceramic lamp</h3><p class="product-detail">Hand-finished stoneware</p></div><span class="product-price">$128</span></div>
+            <button class="add-button" type="button" aria-label="Add Sol ceramic lamp to bag"><span>Add to bag</span><span aria-hidden="true">+</span></button>
+          </article>
+
+          <article class="product-card" data-id="cloud-throw" data-name="Cloud cotton throw" data-price="86">
+            <div class="product-art sage">
+              <span class="product-tag">Made in Portugal</span>
+              <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <ellipse cx="120" cy="204" rx="78" ry="10" fill="#66745F" opacity=".16"/>
+                <path d="m57 78 90-24 39 116-89 29L57 78Z" fill="#75856B"/>
+                <path d="m72 88 71-19 31 93-72 23-30-97Z" fill="#A8B49B"/>
+                <path d="m90 82 32-9 31 96-33 10-30-97Z" fill="#899A80"/>
+                <path d="m57 78 90-24 5 15-89 24-6-15Z" fill="#D9D5C6"/>
+                <path d="m97 198-7 14m23-18-2 17m19-23 4 17m18-22 8 15" stroke="#F0E7D5" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="product-info"><div><h3 class="product-name">Cloud cotton throw</h3><p class="product-detail">Organic cotton, moss</p></div><span class="product-price">$86</span></div>
+            <button class="add-button" type="button" aria-label="Add Cloud cotton throw to bag"><span>Add to bag</span><span aria-hidden="true">+</span></button>
+          </article>
+
+          <article class="product-card" data-id="dune-vase" data-name="Dune bud vase" data-price="42">
+            <div class="product-art rose">
+              <span class="product-tag">Small batch</span>
+              <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <ellipse cx="120" cy="207" rx="67" ry="9" fill="#9B6D5E" opacity=".16"/>
+                <path d="M114 51h13l4 38c2 12 23 23 31 48 10 32-5 60-10 69-2 4-6 6-11 6H99c-5 0-9-2-11-6-5-9-20-37-10-69 8-25 29-36 31-48l5-38Z" fill="#BC806A"/>
+                <path d="M112 58h17" stroke="#E1B7A2" stroke-width="5" stroke-linecap="round"/>
+                <path d="M88 156c21 10 43 14 67 0" stroke="#D99D85" stroke-width="2" opacity=".7"/>
+                <path d="M120 50c-2-11-2-23 1-34" stroke="#65785F" stroke-width="3" stroke-linecap="round"/>
+                <path d="M121 35c-12-10-21-9-24-5 6 8 14 10 24 5Zm2-6c8-13 17-15 22-11-3 10-10 15-22 11Z" fill="#819176"/>
+              </svg>
+            </div>
+            <div class="product-info"><div><h3 class="product-name">Dune bud vase</h3><p class="product-detail">Hand-thrown ceramic</p></div><span class="product-price">$42</span></div>
+            <button class="add-button" type="button" aria-label="Add Dune bud vase to bag"><span>Add to bag</span><span aria-hidden="true">+</span></button>
+          </article>
+
+          <article class="product-card" data-id="everyday-mug" data-name="Everyday stoneware mug" data-price="28">
+            <div class="product-art blue">
+              <span class="product-tag">Just right</span>
+              <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <ellipse cx="113" cy="202" rx="66" ry="9" fill="#627675" opacity=".16"/>
+                <path d="M67 82c0-7 5-12 12-12h78c7 0 12 5 12 12v84c0 25-18 43-42 43h-18c-24 0-42-18-42-43V82Z" fill="#829998"/>
+                <path d="M169 98h12c16 0 25 12 25 28s-9 28-25 28h-12" stroke="#718A89" stroke-width="13"/>
+                <path d="M83 86v61" stroke="#A8B9B7" stroke-width="3" opacity=".55"/>
+                <ellipse cx="118" cy="83" rx="35" ry="7" fill="#D5DFD9"/>
+                <ellipse cx="118" cy="84" rx="27" ry="4" fill="#826D5A"/>
+              </svg>
+            </div>
+            <div class="product-info"><div><h3 class="product-name">Everyday stoneware mug</h3><p class="product-detail">Speckled clay, sea glass</p></div><span class="product-price">$28</span></div>
+            <button class="add-button" type="button" aria-label="Add Everyday stoneware mug to bag"><span>Add to bag</span><span aria-hidden="true">+</span></button>
+          </article>
+
+          <article class="product-card" data-id="arc-tray" data-name="Arc catchall tray" data-price="36">
+            <div class="product-art ochre">
+              <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <ellipse cx="120" cy="171" rx="87" ry="30" fill="#9E8356" opacity=".16"/>
+                <path d="M37 134c0-13 37-30 83-30s83 17 83 30v14c0 19-37 34-83 34s-83-15-83-34v-14Z" fill="#BD9A62"/>
+                <ellipse cx="120" cy="133" rx="83" ry="29" fill="#D0B178"/>
+                <ellipse cx="120" cy="132" rx="65" ry="19" fill="#E9D8AF"/>
+                <path d="M68 132c14 8 32 12 52 12s38-4 52-12" stroke="#C9AD79" stroke-width="2"/>
+                <circle cx="120" cy="130" r="5" fill="#B9955D"/>
+              </svg>
+            </div>
+            <div class="product-info"><div><h3 class="product-name">Arc catchall tray</h3><p class="product-detail">Carved mango wood</p></div><span class="product-price">$36</span></div>
+            <button class="add-button" type="button" aria-label="Add Arc catchall tray to bag"><span>Add to bag</span><span aria-hidden="true">+</span></button>
+          </article>
+
+          <article class="product-card" data-id="soft-knit-pillow" data-name="Soft knit cushion" data-price="64">
+            <div class="product-art lilac">
+              <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <ellipse cx="120" cy="199" rx="73" ry="10" fill="#74677C" opacity=".14"/>
+                <path d="M59 74c25 7 42 11 61 11s36-4 61-11c4 29 4 63 0 92-25-7-42-11-61-11s-36 4-61 11c-4-29-4-63 0-92Z" fill="#A89AAF"/>
+                <path d="M69 84c21 6 35 9 51 9s30-3 51-9c2 22 2 50 0 72-21-6-35-9-51-9s-30 3-51 9c-2-22-2-50 0-72Z" stroke="#C8BFCB" stroke-width="2"/>
+                <path d="M120 94v51m-43-42 87 33m-87 0 87-33" stroke="#C8BFCB" stroke-width="1" opacity=".65"/>
+              </svg>
+            </div>
+            <div class="product-info"><div><h3 class="product-name">Soft knit cushion</h3><p class="product-detail">Recycled cotton blend</p></div><span class="product-price">$64</span></div>
+            <button class="add-button" type="button" aria-label="Add Soft knit cushion to bag"><span>Add to bag</span><span aria-hidden="true">+</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="values" id="our-way" aria-label="Our values">
+        <div class="value"><h3>Made with intention</h3><p>Thoughtful materials, small-batch makers.</p></div>
+        <div class="value"><h3>Easy on the earth</h3><p>Less waste, better choices at every step.</p></div>
+        <div class="value"><h3>Here for the long run</h3><p>Pieces to keep, use, and pass along.</p></div>
+      </section>
     </main>
+
+    <footer>
+      <a class="footer-brand" href="#">GOODKIND.</a>
+      <span>Good things for the everyday. © 2026 Goodkind Studio.</span>
+      <a class="text-link" href="#shop">Back to top ↑</a>
+    </footer>
+
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="cart-header">
+        <h2 id="cart-title">Your bag <span id="cart-title-count">(0)</span></h2>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Close shopping bag">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <div class="cart-footer">
+        <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
+        <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+        <button class="button checkout-button" id="checkout-button" type="button">Continue to checkout&nbsp; →</button>
+        <p class="cart-message" id="cart-message" role="status"></p>
+      </div>
+    </aside>
+
+    <script>
+      (() => {
+        const cart = new Map();
+        const cartPanel = document.getElementById("cart-panel");
+        const backdrop = document.getElementById("cart-backdrop");
+        const cartItems = document.getElementById("cart-items");
+        const cartCount = document.getElementById("cart-count");
+        const cartTrigger = document.getElementById("cart-open");
+        const cartClose = document.getElementById("cart-close");
+        const cartMessage = document.getElementById("cart-message");
+        const nav = document.getElementById("site-nav");
+        const menuToggle = document.getElementById("menu-toggle");
+        let lastFocusedElement;
+
+        const formatPrice = (amount) => `$${amount.toFixed(2).replace(/\.00$/, "")}`;
+
+        function renderCart() {
+          const itemCount = [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
+          const subtotal = [...cart.values()].reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+          cartCount.textContent = itemCount;
+          cartTrigger.setAttribute("aria-label", `Open shopping bag, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
+          document.getElementById("cart-title-count").textContent = `(${itemCount})`;
+          document.getElementById("cart-subtotal").textContent = formatPrice(subtotal);
+
+          if (cart.size === 0) {
+            cartItems.innerHTML = '<p class="empty-cart">Your bag is having a quiet moment.<br>Find something lovely to add.</p>';
+            return;
+          }
+
+          cartItems.innerHTML = "";
+          for (const [id, item] of cart) {
+            const row = document.createElement("div");
+            row.className = "cart-item";
+            row.innerHTML = `
+              <div class="cart-thumb ${item.color}">${item.art}</div>
+              <div>
+                <p class="cart-item-name"></p>
+                <p class="cart-item-price">${formatPrice(item.price)}</p>
+                <div class="quantity" aria-label="Quantity controls">
+                  <button type="button" data-action="decrease" data-id="${id}" aria-label="Remove one ${item.name}">−</button>
+                  <span>${item.quantity}</span>
+                  <button type="button" data-action="increase" data-id="${id}" aria-label="Add one ${item.name}">+</button>
+                </div>
+              </div>
+              <button class="remove-item" type="button" data-action="remove" data-id="${id}" aria-label="Remove ${item.name}">Remove</button>
+            `;
+            row.querySelector(".cart-item-name").textContent = item.name;
+            cartItems.append(row);
+          }
+        }
+
+        function setCartOpen(open) {
+          cartPanel.classList.toggle("open", open);
+          backdrop.classList.toggle("open", open);
+          cartPanel.setAttribute("aria-hidden", String(!open));
+          cartPanel.inert = !open;
+          document.body.style.overflow = open ? "hidden" : "";
+          if (open) {
+            lastFocusedElement = document.activeElement;
+            cartClose.focus();
+          } else if (lastFocusedElement) {
+            lastFocusedElement.focus();
+          }
+        }
+
+        document.querySelectorAll(".add-button").forEach((button) => {
+          button.addEventListener("click", () => {
+            const card = button.closest(".product-card");
+            const id = card.dataset.id;
+            const existing = cart.get(id);
+            cart.set(id, {
+              id,
+              name: card.dataset.name,
+              price: Number(card.dataset.price),
+              quantity: existing ? existing.quantity + 1 : 1,
+              color: card.querySelector(".product-art").classList[1],
+              art: card.querySelector("svg").outerHTML
+            });
+            cartMessage.textContent = `${card.dataset.name} added to your bag.`;
+            renderCart();
+          });
+        });
+
+        cartItems.addEventListener("click", (event) => {
+          const button = event.target.closest("button[data-action]");
+          if (!button) return;
+          const item = cart.get(button.dataset.id);
+          if (!item) return;
+          if (button.dataset.action === "increase") item.quantity += 1;
+          if (button.dataset.action === "decrease") item.quantity -= 1;
+          if (button.dataset.action === "remove" || item.quantity <= 0) cart.delete(button.dataset.id);
+          renderCart();
+        });
+
+        cartTrigger.addEventListener("click", () => setCartOpen(true));
+        cartClose.addEventListener("click", () => setCartOpen(false));
+        backdrop.addEventListener("click", () => setCartOpen(false));
+        document.addEventListener("keydown", (event) => {
+          if (!cartPanel.classList.contains("open")) return;
+          if (event.key === "Escape") setCartOpen(false);
+          if (event.key === "Tab") {
+            const focusable = [...cartPanel.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
+
+        menuToggle.addEventListener("click", () => {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isOpen));
+          menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+          nav.classList.toggle("open", !isOpen);
+        });
+
+        nav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
+          });
+        });
+
+        document.getElementById("checkout-button").addEventListener("click", () => {
+          cartMessage.textContent = cart.size ? "Checkout is a demo — your lovely finds are still in your bag." : "Your bag is empty just now.";
+        });
+
+        renderCart();
+      })();
+    </script>
   </body>
 </html>
